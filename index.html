@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <title>کاتالوگ مانادیوم</title>
 <style>
@@ -61,7 +62,58 @@ button {
 button:hover {
     background-color: white;
 }
+@media screen and (max-width: 768px) {
 
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        background-color: #102539;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 19px;
+        margin: 12px 0;
+        color: #77B1E5;
+    }
+
+    #page {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        object-fit: contain;
+        box-shadow: none;
+    }
+
+    #counter {
+        font-size: 15px;
+        color: white;
+        margin: 12px 0;
+    }
+
+    button {
+        width: 42%;
+        padding: 14px 5px;
+        margin: 5px;
+        font-size: 16px;
+        border-radius: 12px;
+        background-color: #77B1E5;
+        color: #102539;
+        border: none;
+    }
+
+}
 </style></head>
 
 <body>
