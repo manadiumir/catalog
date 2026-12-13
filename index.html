@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>کاتالوگ مانادیوم</title>
+<style>
+ body {
+    perspective: 1500px;
+}
+
+.flip {
+    transform-origin: right center;
+    animation: pageFlip 0.9s ease-in-out;
+}
+
+@keyframes pageFlip {
+
+    from {
+        transform: rotateY(90deg);
+        opacity: 0.3;
+    }
+
+    to {
+        transform: rotateY(0deg);
+        opacity: 1;
+    }
+
+}
+
+body {
+    background-color: #102539;
+    text-align: center;
+    font-family: Tahoma;
+    color: white;
+}
+
+h1 {
+    color: #77B1E5;
+    font-size: 30px;
+}
+
+img {
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 15px 40px #00000070;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #77B1E5;
+    color: #102539;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    margin: 15px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: white;
+}
+
+</style></head>
+
+<body>
+<h1>کاتالوگ مانادیوم</h1>
+
+<img id="page" src="images/01.jpg">
+
+<p id="counter">صفحه 1 از 5</p>
+
+<button onclick="previousPage()">
+    صفحه قبلی
+</button>
+
+<button onclick="nextPage()">
+    صفحه بعدی
+</button>
+
+<script>
+
+let currentPage = 1;
+
+let totalPages = 3;
+
+function showPage() {
+
+    let number = String(currentPage).padStart(2, "0");
+
+    document.getElementById("page").src =
+        "images/" + number + ".jpg";
+
+    document.getElementById("counter").innerText =
+        "صفحه " + currentPage + " از " + totalPages;
+
+}
+
+function nextPage() {
+
+    if (currentPage < totalPages) {
+
+        currentPage++;
+
+        showPage();
+
+    }
+
+}
+
+function previousPage() {
+
+    if (currentPage > 1) {
+
+        currentPage--;
+
+        showPage();
+
+    }
+
+}
+
+function showPage() {
+
+    let number = String(currentPage).padStart(2, "0");
+
+    document.getElementById("page").src =
+        "images/" + number + ".jpg";
+
+    document.getElementById("counter").innerText =
+        "صفحه " + currentPage + " از " + totalPages;
+
+    // 👇 کد افکت ورق خوردن دقیقاً اینجا قرار می‌گیره
+
+    let image = document.getElementById("page");
+
+    image.classList.remove("flip");
+
+    void image.offsetWidth;
+
+    image.classList.add("flip");
+
+}
+
+</script>
+</body>
+
+</html>
